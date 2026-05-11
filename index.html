@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FullStack AI Mastery - Hinglish Roadmap 2026</title>
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --accent-violet: #7c3aed;
+            --accent-cyan: #22d3ee;
+            --text-color: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-violet); }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--card-bg);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            border-right: 1px solid #333;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--accent-violet), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            text-decoration: none;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: block;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--accent-violet);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            height: var(--navbar-height);
+            background-color: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid #333;
+            z-index: 900;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar-bg {
+            width: 150px;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-violet), var(--accent-cyan));
+            transition: width 0.5s ease;
+        }
+
+        /* Content Sections */
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-violet);
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-violet);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-violet);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .card-desc {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 1000px;
+            max-height: 85vh;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #444;
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            background: #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #222;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .aspect-col {
+            font-weight: 600;
+            color: var(--accent-violet);
+            width: 150px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-dim);
+            border-top: 1px solid #333;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .navbar {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-bar-bg {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="sidebar-logo">FullStack AI 2026</a>
+            <nav class="sidebar-nav">
+                <ul id="sidebar-menu">
+                    <!-- Navigation links will be injected here -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="hamburger" id="hamburger">☰</div>
+
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="search-input" placeholder="Search topics (e.g. React, Docker, Prompt Engineering)...">
+                </div>
+
+                <div class="progress-container">
+                    <span style="font-size: 0.8rem; color: var(--text-dim);">Progress</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                    <span id="progress-text" style="font-weight: 600; color: var(--accent-cyan);">0%</span>
+                </div>
+            </header>
+
+            <div id="content-area" class="container">
+                <!-- Content sections will be injected here -->
+            </div>
+
+            <footer>
+                <p>© 2026 FullStack AI Mastery - Hinglish Roadmap. Made with ❤️ for Developers.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Topic Detail</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table id="details-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Explanation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Table rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        const state = {
+            roadmapData: [
+                {
+                    title: "Part 1: Frontend Development",
+                    topics: [
+                        { title: "How websites work", description: "Internet ke basic mechanism ko samjhein.", details: { Definition: "Websites files ka collection hain jo servers pe store hoti hain aur browsers unhe request karke display karte hain.", HowToUse: "URL type -> DNS lookup -> Server response -> Rendering.", WhenToUse: "Online presence ke liye.", WhyToUse: "Global access aur information sharing.", RealWorld: "Har ek website isi base pe chalti hai." } },
+                        { title: "Client vs Server", description: "Frontend vs Backend.", details: { Definition: "Client user interface hai, Server data processor hai.", HowToUse: "Fetch API se request bhejein.", WhenToUse: "System design ke waqt.", WhyToUse: "Security aur structure ke liye.", RealWorld: "Instagram app (Client) aur unka database (Server)." } },
+                        { title: "HTTP / HTTPS", description: "Communication protocols.", details: { Definition: "Rules jinse data transfer hota hai. HTTPS encrypted aur secure hai.", HowToUse: "SSL certificate install karein server pe.", WhenToUse: "Data transfer security ke liye.", WhyToUse: "User data safe rakhne ke liye.", RealWorld: "Banking sites hamesha HTTPS use karti hain." } },
+                        { title: "APIs", description: "Application Programming Interface.", details: { Definition: "Set of rules jo do apps ko aapas mein baat karne dete hain.", HowToUse: "fetch('api-url').then(...)", WhenToUse: "Data exchange ke liye.", WhyToUse: "Modularity aur easy integration.", RealWorld: "Weather widget jo weather server se data leta hai." } },
+                        { title: "JSON", description: "Data exchange format.", details: { Definition: "JavaScript Object Notation - light weight data format.", HowToUse: "{ 'name': 'Rahul', 'age': 25 }", WhenToUse: "API response aur configuration mein.", WhyToUse: "Readable aur easy to parse.", RealWorld: "Frontend se backend tak data bhejne ke liye." } },
+                        { title: "Browser Rendering", description: "Kaise browser page dikhata hai.", details: { Definition: "DOM aur CSSOM tree banana aur unhe screen pe paint karna.", HowToUse: "HTML/CSS optimize karein faster rendering ke liye.", WhenToUse: "Performance tuning ke liye.", WhyToUse: "User experience improve karne ke liye.", RealWorld: "Lighthouse audit se rendering speed check karna." } },
+                        { title: "Package Managers (npm, pnpm)", description: "Libraries manage karne ke tools.", details: { Definition: "Tools jo dependencies install aur update karne mein help karte hain.", HowToUse: "npm install <package-name>", WhenToUse: "Project setup aur external libraries ke liye.", WhyToUse: "Automation aur version control.", RealWorld: "React ya Tailwind install karne ke liye." } },
+                        { title: "Environment Variables", description: "Secret settings store karein.", details: { Definition: "Config values jo code se bahar (.env file) rakhi jati hain.", HowToUse: "process.env.API_KEY", WhenToUse: "API keys aur DB secrets ke liye.", WhyToUse: "Security ke liye takki secrets GitHub pe na jayein.", RealWorld: "Firebase ya Stripe ki keys hide karna." } },
+                        { title: "Semantic Tags", description: "Meaningful HTML elements.", details: { Definition: "Tags jo content ka purpose batate hain (e.g. <header>).", HowToUse: "<article>, <section>, <nav> use karein.", WhenToUse: "SEO aur Accessibility ke liye.", WhyToUse: "Search engines aur screen readers ke liye behtar structure.", RealWorld: "Blog posts ka content <article> mein hona." } },
+                        { title: "Flexbox & Grid", description: "Modern CSS layouts.", details: { Definition: "Flexbox 1D layout ke liye, Grid 2D layout ke liye.", HowToUse: "display: flex; ya display: grid;", WhenToUse: "Responsive alignment ke liye.", WhyToUse: "Puraani methods (floats) se bahut aasan hai.", RealWorld: "Navbars (Flex) aur Card Layouts (Grid)." } },
+                        { title: "CSS Variables", description: "Custom properties.", details: { Definition: "Reusable values jo CSS mein define ki jati hain.", HowToUse: "--primary: #ff0000; color: var(--primary);", WhenToUse: "Theming aur consistency ke liye.", WhyToUse: "Maintainability - ek jagah change karo sab jagah update.", RealWorld: "Dark mode implementation." } },
+                        { title: "ES6+ Features", description: "Modern JavaScript syntax.", details: { Definition: "New JS updates jaise Arrow functions, Destructuring, Spread operator.", HowToUse: "const add = (a, b) => a + b;", WhenToUse: "Clean aur concise code likhne ke liye.", WhyToUse: "Better performance aur readability.", RealWorld: "Modern React apps poori ES6 pe based hain." } },
+                        { title: "Promises & Async/Await", description: "Async operations handle karein.", details: { Definition: "Operations jo background mein run hoti hain bina browser block kiye.", HowToUse: "const data = await fetch(url);", WhenToUse: "Network requests aur timers ke liye.", WhyToUse: "Callback hell se bachne ke liye.", RealWorld: "Database se user data fetch karna." } },
+                        { title: "DOM Manipulation", description: "HTML ko JS se control karein.", details: { Definition: "Page ke elements ko dynamic tarike se change karna.", HowToUse: "document.querySelector('.btn').innerText = 'Done';", WhenToUse: "Interactive features banane ke liye.", WhyToUse: "User actions pe response dene ke liye.", RealWorld: "Button click pe theme switch hona." } },
+                        { title: "TypeScript Types & Interfaces", description: "Type safety in JS.", details: { Definition: "Variables aur objects ke liye strict types define karna.", HowToUse: "interface User { id: number; name: string; }", WhenToUse: "Bade projects mein bugs kam karne ke liye.", WhyToUse: "Development ke waqt hi errors pakadne ke liye.", RealWorld: "Enterprise level apps mein code quality maintain karna." } },
+                        { title: "Tailwind Utility Classes", description: "Rapid styling tool.", details: { Definition: "Pre-defined classes jinse bina CSS likhe styling ho sakti hai.", HowToUse: "class='flex justify-between p-4'", WhenToUse: "Fast prototyping aur consistent design ke liye.", WhyToUse: "CSS files ka size kam hota hai aur development fast.", RealWorld: "Vercel, Shopify jaisi sites Tailwind use karti hain." } },
+                        { title: "React State & Props", description: "Data flow in React.", details: { Definition: "State component ka internal data hai, Props external data (parent to child).", HowToUse: "const [val, setVal] = useState(); <Child data={val} />", WhenToUse: "Dynamic UI components ke liye.", WhyToUse: "Unidirectional data flow maintain karne ke liye.", RealWorld: "Social media post likes update karna." } },
+                        { title: "React Router", description: "Single Page Routing.", details: { Definition: "Bina page refresh kiye alag-alag pages dikhane ka mechanism.", HowToUse: "<Route path='/about' element={<About />} />", WhenToUse: "Multi-page feeling wali Single Page Apps (SPA) mein.", WhyToUse: "Fast navigation aur better UX.", RealWorld: "Dashboard applications." } },
+                        { title: "Next.js App Router", description: "Server-side focus Framework.", details: { Definition: "Modern Next.js routing system with layouts aur loading states.", HowToUse: "app/folder/page.tsx creates /folder route.", WhenToUse: "SEO friendly React apps ke liye.", WhyToUse: "Server components support aur fast performance.", RealWorld: "E-commerce aur News sites." } },
+                        { title: "Server Components vs Client Components", description: "Rendering optimization.", details: { Definition: "Server components server pe render hote hain, Client browser pe.", HowToUse: "'use client' directive use karein client components ke liye.", WhenToUse: "Interactivity ke liye Client, Data fetching ke liye Server.", WhyToUse: "Smaller bundle size aur better SEO.", RealWorld: "Content sites server components use karti hain." } },
+                        { title: "Closures & Hoisting", description: "Core JS concepts.", details: { Definition: "Hoisting se declarations top pe move ho jati hain, Closures se function apne outer scope ko 'yaad' rakhta hai.", HowToUse: "function outer() { let x=10; return () => console.log(x); }", WhenToUse: "Data privacy aur function factories banane ke liye.", WhyToUse: "JS ke unique behavior ko samajhne aur advanced patterns ke liye.", RealWorld: "React hooks (useState) internally closures use karte hain." } },
+                        { title: "Event Loop", description: "Asynchronous JS mechanism.", details: { Definition: "JS single-threaded hai, Event Loop manage karta hai ki kab async tasks execution stack mein aayengi.", HowToUse: "setTimeout, Promises, aur Callbacks ka order samjhein.", WhenToUse: "Performance optimization aur race conditions avoid karne ke liye.", WhyToUse: "Takki aapka browser heavy tasks pe hang na ho.", RealWorld: "Infinite scroll aur real-time notifications." } },
+                        { title: "HTML Forms & Accessibility", description: "User input aur inclusive design.", details: { Definition: "Forms data collect karte hain, Accessibility (a11y) ensure karti hai ki disabled users bhi site use kar sakein.", HowToUse: "<label for='name'>Name:</label><input id='name' aria-label='User Name' />", WhenToUse: "Humesha, especially professional apps mein.", WhyToUse: "Wider audience reach aur legal compliance (WCAG).", RealWorld: "Government sites aur enterprise apps." } }
+                    ],
+                    interviewQuestions: [
+                        "Explain Virtual DOM in React.",
+                        "Difference between Let, Var, and Const.",
+                        "What is Hoisting in JavaScript?",
+                        "How do Server Actions work in Next.js?"
+                    ]
+                },
+                {
+                    title: "Part 2: Backend Development",
+                    topics: [
+                        { title: "Node.js & Express.js", description: "JS on Server.", details: { Definition: "Node runtime hai, Express ek minimalistic web framework hai.", HowToUse: "app.listen(3000, () => ...)", WhenToUse: "Backends aur Microservices banane ke liye.", WhyToUse: "Fast asynchronous I/O aur single language for Fullstack.", RealWorld: "PayPal, LinkedIn backends." } },
+                        { title: "REST APIs", description: "Standard way of communication.", details: { Definition: "Architectural style based on HTTP methods.", HowToUse: "GET, POST, PUT, DELETE requests handle karein.", WhenToUse: "Frontend-Backend communication ke liye.", WhyToUse: "Scalability aur Interoperability.", RealWorld: "Spotify API se songs fetch karna." } },
+                        { title: "Express Middleware", description: "Request processing pipeline.", details: { Definition: "Functions jo request handle hone se pehle execute hoti hain.", HowToUse: "app.use((req, res, next) => { next(); })", WhenToUse: "Logging, Auth, aur Validation ke liye.", WhyToUse: "Code reusability aur clean logic separation.", RealWorld: "Auth check har route pe login confirm karne ke liye." } },
+                        { title: "Next.js FullStack (Server Actions)", description: "Backend logic in React.", details: { Definition: "Functions jo server pe run hoti hain aur client se directly call ki ja sakti hain.", HowToUse: "'use server'; async function create() { ... }", WhenToUse: "Form submissions aur database updates ke liye.", WhyToUse: "API endpoints likhne ki zaroorat nahi padti, secure hai.", RealWorld: "Form submit karte hi user data database mein save karna." } },
+                        { title: "JWT Auth", description: "Token-based security.", details: { Definition: "Secure way to transmit info as JSON object.", HowToUse: "jwt.sign({ id }, secret) -> token bhejta hai.", WhenToUse: "User session management bina database check kiye.", WhyToUse: "Stateless aur scalable authentication.", RealWorld: "Login persistence in apps." } },
+                        { title: "SQL (PostgreSQL)", description: "Relational Database.", details: { Definition: "Structured storage system jo tables aur relationships use karta hai.", HowToUse: "SELECT * FROM users WHERE id = 1;", WhenToUse: "Jab data structure fixed ho aur integrity zaroori ho.", WhyToUse: "Complex joins aur ACID properties ke liye.", RealWorld: "E-commerce orders aur User data." } },
+                        { title: "NoSQL (MongoDB)", description: "Document Database.", details: { Definition: "Flexible storage jo JSON-like documents use karta hai.", HowToUse: "db.collection.find({ name: 'Rahul' });", WhenToUse: "Rapid development aur unstructured data ke liye.", WhyToUse: "High scalability aur fast reading speed.", RealWorld: "Content management systems (CMS)." } },
+                        { title: "Prisma ORM", description: "Type-safe DB Client.", details: { Definition: "Tool jo DB schema ko auto-generated code models mein map karta hai.", HowToUse: "prisma.post.create({ data: {...} })", WhenToUse: "Modern Next.js/Node apps mein database sync rakhne ke liye.", WhyToUse: "Type-safety aur aasan migrations.", RealWorld: "Rapid Fullstack development." } },
+                        { title: "Error Handling", description: "Graceful failure management.", details: { Definition: "Centralized system errors catch aur user-friendly message dikhane ke liye.", HowToUse: "try { ... } catch (e) { res.status(500).json(e); }", WhenToUse: "Prod-ready applications mein.", WhyToUse: "App crash hone se bachata hai.", RealWorld: "API error messages (e.g. 404 Not Found)." } },
+                        { title: "Input Validation (Zod)", description: "Schema validation.", details: { Definition: "Library jo verify karti hai ki data correct format mein hai.", HowToUse: "z.object({ email: z.string().email() })", WhenToUse: "Form submission aur API request handling mein.", WhyToUse: "Security aur data integrity.", RealWorld: "Sign-up form validation." } }
+                    ],
+                    interviewQuestions: [
+                        "What is the difference between SQL and NoSQL?",
+                        "Explain the concept of Middleware in Express.",
+                        "How do you handle password hashing in Node.js?",
+                        "What is ACID property in Databases?"
+                    ]
+                },
+                {
+                    title: "Part 3: Necessary Tools",
+                    topics: [
+                        { title: "Git & GitHub", description: "Version Control.", details: { Definition: "Git code ke changes track karta hai, GitHub unhe cloud pe host karta hai.", HowToUse: "git commit -m 'feat: add login'; git push origin main", WhenToUse: "Jab bhi team mein kaam kar rahe hon ya code backup chahiye ho.", WhyToUse: "Collaboration aasan hoti hai aur purane versions pe wapas ja sakte hain.", RealWorld: "Duniya ke saare open source projects GitHub use karte hain." } },
+                        { title: "Postman", description: "API Testing tool.", details: { Definition: "Tool jo APIs ko test aur debug karne ke liye use hota hai.", HowToUse: "API URL daalein, Method select karein, aur Send click karein.", WhenToUse: "Backend develop karte waqt endpoints verify karne ke liye.", WhyToUse: "Bina frontend code likhe API logic check ho jati hai.", RealWorld: "Developers APIs integrate karne se pehle Postman se test karte hain." } },
+                        { title: "Docker", description: "Containerization.", details: { Definition: "Ek tool jo app aur uski dependencies ko ek 'container' mein pack kar deta hai.", HowToUse: "docker build -t my-app .; docker run my-app", WhenToUse: "Jab app ko har environment (Dev/Prod) mein same chalana ho.", WhyToUse: "'Mere computer mein chal raha hai' wali problem solve karta hai.", RealWorld: "Large scale apps microservices deploy karne ke liye use karte hain." } },
+                        { title: "Vercel & Railway", description: "Deployment Platforms.", details: { Definition: "Platforms jo aapka code live internet pe host karte hain.", HowToUse: "GitHub repo connect karein, Vercel auto-deploy kar dega.", WhenToUse: "Jab project poora ho jaye aur duniya ko dikhana ho.", WhyToUse: "Zero configuration aur auto CI/CD (Continuous Integration).", RealWorld: "Portfolio aur startup websites deploy karne ke liye." } },
+                        { title: "Testing (Jest & Playwright)", description: "Automated verification.", details: { Definition: "Jest unit testing ke liye hai, Playwright browser automation ke liye.", HowToUse: "expect(sum(1,2)).toBe(3);", WhenToUse: "Production pe code bhejne se pehle bugs check karne ke liye.", WhyToUse: "Future changes se purana code break nahi hota.", RealWorld: "Enterprise apps bina tests ke deploy nahi hote." } }
+                    ],
+                    interviewQuestions: [
+                        "What is the difference between Git and GitHub?",
+                        "What is a Docker Image vs Container?",
+                        "How does CI/CD improve development speed?",
+                        "What is End-to-End (E2E) testing?"
+                    ]
+                },
+                {
+                    title: "Part 4: System Design",
+                    topics: [
+                        { title: "Monolith vs Microservices", description: "Architecture patterns.", details: { Definition: "Monolith ek bada app hai, Microservices chhote independent services ka collection.", HowToUse: "Ek hi repo vs Alag-alag repos for each service.", WhenToUse: "Chhote projects ke liye Monolith, bade scalable apps ke liye Microservices.", WhyToUse: "Scaling aur maintenance aasan hoti hai microservices mein.", RealWorld: "Netflix microservices use karta hai, MVP startups monolith." } },
+                        { title: "Caching (Redis)", description: "Faster data retrieval.", details: { Definition: "Frequently use hone wala data fast memory (RAM) mein store karna.", HowToUse: "redis.set('user:1', data);", WhenToUse: "Jab database queries slow ho rahi hon.", WhyToUse: "Latency kam karta hai aur server load reduce karta hai.", RealWorld: "Leaderboards aur Session storage." } },
+                        { title: "WebSockets", description: "Real-time communication.", details: { Definition: "Do-way continuous connection between client aur server.", HowToUse: "socket.emit('message', 'hi');", WhenToUse: "Chat apps ya live tracking ke liye.", WhyToUse: "Bina refresh ke real-time updates milte hain.", RealWorld: "WhatsApp Web aur Trading platforms." } },
+                        { title: "CDN (Content Delivery Network)", description: "Fast content delivery.", details: { Definition: "Global servers ka network jo static files (images/JS) ko user ke pas wale location se serve karta hai.", HowToUse: "Files Cloudflare ya AWS S3 pe host karein.", WhenToUse: "Global audience wali sites ke liye.", WhyToUse: "Page load speed badhata hai.", RealWorld: "YouTube videos fast load hona due to local CDNs." } }
+                    ],
+                    interviewQuestions: [
+                        "What is Horizontal vs Vertical Scaling?",
+                        "Explain Load Balancing.",
+                        "What is a CDN and why is it used?",
+                        "Difference between SQL and NoSQL in system design?"
+                    ]
+                },
+                {
+                    title: "Part 5: AI for Developers",
+                    topics: [
+                        { title: "LLMs & Tokens", description: "AI Basics.", details: { Definition: "Large Language Models (like GPT) aur unka unit (Tokens).", HowToUse: "Prompt -> API call -> AI Response.", WhenToUse: "Smart features like chat, summary, code generation ke liye.", WhyToUse: "Tasks automate karne aur intelligence add karne ke liye.", RealWorld: "ChatGPT aur coding assistants." } },
+                        { title: "Prompt Engineering", description: "Talk to AI effectively.", details: { Definition: "AI ko sahi instructions dene ki art takki perfect output mile.", HowToUse: "Role specify karein, context dein, aur format batayein.", WhenToUse: "AI tools use karte waqt.", WhyToUse: "Behtar aur accurate results milte hain.", RealWorld: "Cursor AI mein perfect code likhwana." } },
+                        { title: "RAG & Vector DBs", description: "AI with custom data.", details: { Definition: "Retrieval Augmented Generation - AI ko apni documents se answer dilwana.", HowToUse: "Embeddings create karein aur Pinecone/Supabase mein store karein.", WhenToUse: "Jab AI ko latest ya private data pe knowledge chahiye ho.", WhyToUse: "AI hallucination kam hoti hai.", RealWorld: "Company's private documentation chatbot." } },
+                        { title: "AI Tools (Cursor & Copilot)", description: "Productivity hacks.", details: { Definition: "AI powered IDEs aur extensions jo code auto-complete karte hain.", HowToUse: "Command+K in Cursor for editing code.", WhenToUse: "Daily development mein.", WhyToUse: "Coding speed 5x ho jati hai.", RealWorld: "Professional devs aajkal AI editors hi use karte hain." } }
+                    ],
+                    interviewQuestions: [
+                        "What is RAG in AI applications?",
+                        "How does a Vector Database work?",
+                        "What is Temperature in LLM prompts?",
+                        "Difference between Zero-shot and Few-shot prompting?"
+                    ]
+                },
+                {
+                    title: "Part 6: Industry-Level AI Projects",
+                    topics: [
+                        { title: "AI Healthcare Assistant", description: "Project 1.", details: { Definition: "Ek app jo patient symptoms analyze karke primary advice de sake.", HowToUse: "Next.js + OpenAI API + Vector DB (for medical docs).", WhenToUse: "Portfolio mein high-impact AI project dikhane ke liye.", WhyToUse: "Real-world problem solve karta hai.", RealWorld: "Healthtech startups." } },
+                        { title: "AI Document System", description: "Project 2.", details: { Definition: "PDFs upload karke unse chat karne ka system.", HowToUse: "LangChain + Pinecone + Claude API.", WhenToUse: "RAG implementation seekhne ke liye.", WhyToUse: "Productivity tool as a service (SaaS).", RealWorld: "Legal aur Research firms." } },
+                        { title: "AI Interview Simulator", description: "Project 3.", details: { Definition: "User ka mock interview lene wala voice-based AI tool.", HowToUse: "Whisper (Voice to Text) + GPT-4 + ElevenLabs (Voice).", WhenToUse: "Advanced AI integration practice ke liye.", WhyToUse: "Complex state management aur AI flows.", RealWorld: "EdTech platforms." } }
+                    ],
+                    interviewQuestions: [
+                        "How do you handle API rate limits in AI apps?",
+                        "How to secure OpenAI API keys in Frontend?",
+                        "Explain the architecture of a Chat-with-PDF app.",
+                        "What are the ethical considerations in AI development?"
+                    ]
+                }
+            ],
+            searchQuery: '',
+            completedTopics: new Set(JSON.parse(localStorage.getItem('completedTopics') || '[]'))
+        };
+
+        // Logic to render the website
+        function initApp() {
+            renderSidebar();
+            renderContent();
+            updateProgress();
+            setupEventListeners();
+        }
+
+        function renderSidebar() {
+            const menu = document.getElementById('sidebar-menu');
+            menu.innerHTML = state.roadmapData.map((part, index) => `
+                <li><a href="#part-${index}" class="sidebar-link">${part.title}</a></li>
+            `).join('');
+        }
+
+        function renderContent() {
+            const container = document.getElementById('content-area');
+            // Keep original index for persistent IDs
+            const filteredData = state.roadmapData.map((part, index) => ({
+                ...part,
+                originalIndex: index,
+                topics: part.topics.filter(topic =>
+                    topic.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                    part.title.toLowerCase().includes(state.searchQuery.toLowerCase())
+                )
+            })).filter(part => part.topics.length > 0);
+
+            container.innerHTML = filteredData.map((part) => `
+                <section id="part-${part.originalIndex}" class="part-section">
+                    <h2 class="section-header">${part.title}</h2>
+                    <div class="grid">
+                        ${part.topics.map((topic, tIdx) => `
+                            <div class="card" onclick="openDetails('${part.title}', '${topic.title}')">
+                                <div class="card-title">${topic.title}</div>
+                                <div class="card-desc">${topic.description || 'Hinglish explanation ke liye click karein.'}</div>
+                                <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 0.75rem; color: var(--accent-cyan);">Click to learn →</span>
+                                    <input type="checkbox" ${state.completedTopics.has(`${part.title}-${topic.title}`) ? 'checked' : ''}
+                                        onclick="event.stopPropagation(); toggleComplete('${part.title}', '${topic.title}')"
+                                        style="cursor: pointer;">
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${part.interviewQuestions ? `
+                        <div style="background: #111; padding: 20px; border-radius: 12px; margin-bottom: 50px; border-left: 4px solid var(--accent-cyan);">
+                            <h3 style="margin-bottom: 15px; color: var(--accent-cyan);">Interview Questions (Part ${pIdx + 1})</h3>
+                            <ul style="padding-left: 20px; color: var(--text-dim);">
+                                ${part.interviewQuestions.map(q => `<li style="margin-bottom: 8px;">${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </section>
+            `).join('');
+        }
+
+        function openDetails(partTitle, topicTitle) {
+            const part = state.roadmapData.find(p => p.title === partTitle);
+            const topic = part.topics.find(t => t.title === topicTitle);
+
+            document.getElementById('modal-title').innerText = topic.title;
+            const tbody = document.getElementById('table-body');
+
+            const aspects = [
+                { key: 'Definition', label: '1. Definition' },
+                { key: 'HowToUse', label: '2. How to Use' },
+                { key: 'WhenToUse', label: '3. When to Use' },
+                { key: 'WhyToUse', label: '4. Why to Use' },
+                { key: 'RealWorld', label: '5. Real World' }
+            ];
+
+            tbody.innerHTML = aspects.map(aspect => `
+                <tr>
+                    <td class="aspect-col">${aspect.label}</td>
+                    <td>${topic.details[aspect.key] || 'Jald hi update hoga...'}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('modal-overlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function toggleComplete(partTitle, topicTitle) {
+            const id = `${partTitle}-${topicTitle}`;
+            if (state.completedTopics.has(id)) {
+                state.completedTopics.delete(id);
+            } else {
+                state.completedTopics.add(id);
+            }
+            localStorage.setItem('completedTopics', JSON.stringify([...state.completedTopics]));
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalTopics = state.roadmapData.reduce((acc, part) => acc + part.topics.length, 0);
+            if (totalTopics === 0) return;
+            const progress = Math.round((state.completedTopics.size / totalTopics) * 100);
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').innerText = `${progress}%`;
+        }
+
+        function setupEventListeners() {
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                renderContent();
+            });
+
+            document.getElementById('close-modal').addEventListener('click', () => {
+                document.getElementById('modal-overlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+
+            document.getElementById('modal-overlay').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('modal-overlay')) {
+                    document.getElementById('modal-overlay').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            document.getElementById('hamburger').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+
+            // Smooth scroll for sidebar links
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('sidebar-link')) {
+                    e.preventDefault();
+                    const targetId = e.target.getAttribute('href').slice(1);
+                    document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+                    if (window.innerWidth <= 1024) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Initialize with empty data (will be populated in next steps)
+        window.onload = initApp;
+    </script>
+</body>
+</html>
